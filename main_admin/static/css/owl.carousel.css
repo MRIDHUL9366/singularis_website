@@ -1,0 +1,121 @@
+/* ==========================================================================
+   SECTION 1: OWL CAROUSEL CORE (Do Not Modify)
+   Standard library styles for carousel functionality.
+   ========================================================================== */
+.owl-carousel {
+  display: none;
+  width: 100%;
+  -webkit-tap-highlight-color: transparent;
+  position: relative;
+  z-index: 1;
+}
+.owl-carousel .owl-stage {
+  position: relative;
+  -ms-touch-action: pan-Y;
+}
+.owl-carousel .owl-stage:after {
+  content: ".";
+  display: block;
+  clear: both;
+  visibility: hidden;
+  line-height: 0;
+  height: 0;
+}
+.owl-carousel .owl-stage-outer {
+  position: relative;
+  overflow: hidden;
+  -webkit-transform: translate3d(0px, 0px, 0px);
+}
+.owl-carousel .owl-item {
+  position: relative;
+  min-height: 1px;
+  float: left;
+  -webkit-backface-visibility: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+.owl-carousel.owl-loaded { display: block; }
+
+/* --- Owl Navigation Core Defaults --- */
+.owl-carousel .owl-nav.disabled { display: none; }
+.owl-carousel .owl-nav .owl-prev,
+.owl-carousel .owl-nav .owl-next {
+  cursor: pointer;
+  user-select: none;
+}
+
+/* --- Plugins: Animate, Height, Lazy Load --- */
+.owl-height { transition: height 500ms ease-in-out; }
+.owl-carousel .owl-item .owl-lazy { opacity: 0; transition: opacity 400ms ease; }
+
+
+/* ==========================================================================
+   SECTION 2: POPULAR COURSE NAVIGATION - MODERN SYMBOLS
+   Targeting ONLY the course portion to ensure zero style leaks.
+   ========================================================================== */
+
+/* --- Navigation Button Base --- */
+.popular-course-area .owl-nav {
+  text-align: center;
+  margin-top: 25px;
+  display: block !important;
+}
+
+.popular-course-area .owl-nav .owl-prev,
+.popular-course-area .owl-nav .owl-next {
+  position: relative;
+  background: #ffffff !important;
+  background-image: none !important; /* Removes the old picture button */
+  border: 1px solid #e0e0e0 !important;
+  color: #0056b3 !important; /* Your Slightly Dark Blue */
+  width: 44px; /* Slightly larger for better tap target */
+  height: 44px;
+  line-height: 44px;
+  border-radius: 50%;
+  display: inline-block;
+  margin: 0 10px;
+  cursor: pointer;
+  text-indent: -9999px; /* Hides default library text */
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  will-change: transform;
+}
+
+/* --- Injecting "Long-Stem" Modern Symbols --- */
+.popular-course-area .owl-nav .owl-prev:before,
+.popular-course-area .owl-nav .owl-next:before {
+  font-family: "Font Awesome 5 Free";
+  font-weight: 900;
+  text-indent: 0;
+  width: 100%;
+  font-size: 15px; /* Slightly more prominent */
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+/* Left Symbol: Long Stem Arrow Left */
+.popular-course-area .owl-nav .owl-prev:before {
+  content: "\f177";
+}
+
+/* Right Symbol: Long Stem Arrow Right */
+.popular-course-area .owl-nav .owl-next:before {
+  content: "\f178";
+}
+
+/* --- Navigation Hover Effect (Matches Card Hover) --- */
+.popular-course-area .owl-nav .owl-prev:hover,
+.popular-course-area .owl-nav .owl-next:hover {
+  background: #0056b3 !important;
+  color: #ffffff !important;
+  border-color: #0056b3 !important;
+  transform: scale(1.15); /* Snappy pop toward user */
+  box-shadow: 0 8px 15px rgba(0, 86, 179, 0.2);
+}
+
+/* Active State (Pressing) */
+.popular-course-area .owl-nav .owl-prev:active,
+.popular-course-area .owl-nav .owl-next:active {
+  transform: scale(0.95);
+}

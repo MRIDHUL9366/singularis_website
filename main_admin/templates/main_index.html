@@ -1,0 +1,696 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="zxx" class="no-js">
+
+<head>
+  <!-- Mobile Specific Meta -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <!-- Favicon -->
+  <link rel="shortcut icon" href="{% static 'img/org_logo.jpg' %}" />
+  <!-- Author Meta -->
+  <meta name="author" content="colorlib" />
+  <!-- Meta Description -->
+  <meta name="description" content="" />
+  <!-- Meta Keyword -->
+  <meta name="keywords" content="" />
+  <!-- meta character set -->
+  <meta charset="UTF-8" />
+  <!-- Site Title -->
+  <title>Singularis</title>
+
+  <link href="https://fonts.googleapis.com/css?family=Playfair+Display:900|Roboto:400,400i,500,700" rel="stylesheet" />
+  <!--
+      CSS
+      =============================================
+
+    -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <!---- dont know ----------------->
+    <link rel="stylesheet" href="{% static 'css/linearicons.css' %}" />
+
+    <link rel="stylesheet" href="{% static 'css/font-awesome.min.css' %}" />
+
+    <!---------- responsive and alignment------------------------->
+    <link rel="stylesheet" href="{% static 'css/bootstrap.css' %}" />
+
+
+
+    <! --------- Course section css ----------------------->
+    <link rel="stylesheet" href="{% static 'css/owl.carousel.css' %}" />
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/themify-icons/0.1.2/css/themify-icons.css" />
+    <link rel="stylesheet" href="{% static 'css/main.css' %}" />
+
+</head>
+
+<body>
+  <!-- ================ Start Header Area ================= -->
+  <header class="default-header">
+   <nav class="navbar navbar-expand-lg navbar-light">
+          <div class="container">
+            <a class="navbar-brand" href="{% url 'main_index' %}">
+              <img src="{% static 'img/org_logo.jpg' %}" alt="Logo" />
+            </a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
+              aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+              <span class="lnr lnr-menu"></span>
+            </button>
+
+            <div class="collapse navbar-collapse justify-content-end align-items-center" id="navbarSupportedContent">
+              <ul class="navbar-nav">
+                <li><a href="{% url 'main_index' %}">Home</a></li>
+                <li><a href="{% url 'about_page' %}">About</a></li>
+                <li><a href="courses.html">Courses</a></li>
+                <li class="dropdown">
+                  <a class="dropdown-toggle" href="#" data-toggle="dropdown">
+                    Pages
+                  </a>
+                  <div class="dropdown-menu">
+                    <a class="dropdown-item" href="elements.html">Service</a>
+                    <a class="dropdown-item" href="course-details.html">Blog</a>
+                  </div>
+                </li>
+                <li class="dropdown">
+                  <a class="dropdown-toggle" href="#" data-toggle="dropdown">
+                    Login
+                  </a>
+                  <div class="dropdown-menu">
+                    <a class="dropdown-item" href="{% url 'admin_login' %}">Admin</a>
+                    <a class="dropdown-item" href="blog-single.html">Employee</a>
+                    <a class="dropdown-item" href="blog-single.html">Students</a>
+                  </div>
+                </li>
+                <li><a href="contacts.html">Contacts</a></li>
+                <li>
+                  <button class="search">
+                    <span class="lnr lnr-magnifier" id="search"></span>
+                  </button>
+                </li>
+              </ul>
+            </div>
+          </div>
+    </nav>
+<!--    <div class="search-input" id="search-input-box">-->
+<!--      <div class="container">-->
+<!--        <form class="d-flex justify-content-between">-->
+<!--          <input type="text" class="form-control" id="search-input" placeholder="Search Here" />-->
+<!--          <button type="submit" class="btn"></button>-->
+<!--          <span class="lnr lnr-cross" id="close-search" title="Close Search"></span>-->
+<!--        </form>-->
+<!--      </div>-->
+<!--    </div>-->
+  </header>
+  <!-- ================ End Header Area ================= -->
+
+  <!-- ================ start banner Area ================= -->
+  <section class="home-banner-area">
+    <div class="container">
+      <div class="row justify-content-center fullscreen align-items-center">
+        <div class="col-lg-5 col-md-8 home-banner-left">
+          <h1 class="text-white">
+            Leading Software <br />
+            Training Institute In Kerala
+          </h1>
+          <p class="mx-auto text-white  mt-20 mb-40">
+             Job‑oriented training in Data Science, Data Analysis, Artificial Intelligence,
+              Python, Full Stack Development, Cyber Security and Software Testing with real‑time projects
+              and placement support.
+          </p>
+        </div>
+        <div class="offset-lg-2 col-lg-5 col-md-12 home-banner-right">
+          <img class="img-fluid" src="{% static 'img/trans_2.png' %}" alt="" />
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ================ End banner Area ================= -->
+
+  <!-- ================ Start Feature Area ================= -->
+  <section class="feature-area">
+    <div class="container-fluid">
+      <div class="feature-inner row">
+        <div class="col-lg-2 col-md-6">
+          <div class="feature-item d-flex">
+            <i class="ti-calendar"></i>
+            <div class="ml-20">
+              <h4 style="font-family: Arial, sans-serif; font-weight: bold; font-size: 20px;">15+ Years Experience</h4>
+                <p>
+                   We make learning simple and easy. We help students grow with confidence.
+                </p>
+
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-2 col-md-6">
+          <div class="feature-item d-flex">
+             <i class="ti-medall"></i>
+            <div class="ml-20">
+              <h4 style="font-family: Arial, sans-serif; font-weight: bold; font-size: 20px;">90% Placement Success</h4>
+                <p>
+                   We provide proper training and career support to help students achieve their goals.
+                </p>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-2 col-md-6">
+          <div class="feature-item d-flex border-right-0">
+            <i class="ti-desktop"></i>
+            <div class="ml-20">
+             <h4 style="font-family: Arial, sans-serif; font-weight: bold; font-size: 20px;">
+                  4200+ Projects
+             </h4>
+
+                <p>
+                  We deliver industry-standard projects to give students real experience.
+                </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ================ End Feature Area ================= -->
+
+  <!-- ================ Start Popular Course Area ================= -->
+<section class="popular-course-area section-gap">
+  <div class="container-fluid">
+
+    <!-- Section Title -->
+    <div class="row justify-content-center section-title">
+      <div class="col-lg-12">
+        <h2>
+          Popular Courses <br />
+          Available Right Now
+        </h2>
+        <p>
+          Explore our job‑oriented IT training programs designed to build real‑world skills and careers.
+        </p>
+      </div>
+    </div>
+
+    <!-- Courses Carousel -->
+    <div class="owl-carousel popuar-course-carusel">
+
+      {% for course in courses %}
+        <div class="single-popular-course">
+
+          <!-- Course Image -->
+          <div class="thumb">
+            {% if course.image %}
+              <img class="f-img img-fluid mx-auto" src="{{ course.image.url }}" alt="{{ course.title }}">
+            {% else %}
+              <img class="f-img img-fluid mx-auto" src="{% static 'img/popular-course/default.jpg' %}" alt="{{ course.title }}">
+            {% endif %}
+          </div>
+
+          <!-- Course Details -->
+          <div class="details">
+            <h4 class="name mb-10">{{ course.title }}</h4>
+
+            <p class="course-info">
+              {{ course.description|default:"No description available." }}
+            </p>
+
+            <div class="bottom-part d-flex justify-content-between align-items-center mt-20">
+
+              <!-- Rating -->
+              <div class="rating-box">
+                <span class="score">{{ course.rating }}</span>
+                <i class="fa fa-star"></i>
+              </div>
+
+              <!-- Syllabus Link -->
+              <a href="#" class="view-syllabus-link">View Syllabus</a>
+            </div>
+          </div>
+
+        </div>
+      {% endfor %}
+
+    </div> <!-- End of Carousel -->
+
+  </div>
+</section>
+
+  <!-- ================ End Popular Course Area ================= -->
+
+  <!-- ================ Start Video Area ================= -->
+  <section class="video-area section-gap-bottom">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-5">
+          <div class="section-title text-white">
+              <h2 class="text-white" style="font-size:37px;">
+                Explore Our Infrastructure <br>
+                & Practical Training Environment
+              </h2>
+              <p>
+                Experience our modern classrooms, advanced lab facilities, and
+                industry-focused training programs designed to provide hands-on
+                learning and real-world project exposure.
+              </p>
+            </div>
+        </div>
+        <div class="offset-lg-1 col-md-6 video-left">
+          <div class="owl-carousel video-carousel">
+
+            <div class="single-video">
+              <div class="video-part">
+                <img class="img-fluid" src="{% static 'img/insti_2.jpg' %}" alt="">
+                <div class="overlay"></div>
+              </div>
+             <h4 class="text-white mb-20 mt-30">Technology-Driven Campus Environment</h4>
+                <p class="text-white mb-20">
+                  Our structured classrooms and modern infrastructure ensure students
+                  receive a professional learning experience that bridges academic
+                  knowledge with real-world applications.
+                </p>
+            </div>
+
+            <div class="single-video">
+              <div class="video-part">
+                <img class="img-fluid" src="{% static 'img/insti_1.jpg' %}" alt="">
+                <div class="overlay"></div>
+              </div>
+              <h4 class="text-white mb-20 mt-30">Professional Conferences & Technical Seminars</h4>
+                <p class="text-white mb-20">
+                  We regularly host industry-focused conferences, expert talks, and
+                  technical seminars that encourage collaboration, knowledge sharing,
+                  and real-world exposure for our students.
+                </p>
+            </div>
+
+              <div class="single-video">
+                  <div class="video-part">
+                    <img class="img-fluid" src="{% static 'img/inst_3.jpg' %}" alt="">
+                    <div class="overlay"></div>
+                  </div>
+                  <h4 class="text-white mb-20 mt-30">
+                    Interactive Offline Classroom Training
+                  </h4>
+                  <p class="text-white mb-20">
+                    Experience structured classroom sessions with direct mentor guidance,
+                    hands-on practical learning, and collaborative discussions designed
+                    to build strong technical foundations and real-world skills.
+                  </p>
+                </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ================ End Video Area ================= -->
+
+  <!-- ================ Start Feature Area ================= -->
+  <section class="other-feature-area">
+    <div class="container">
+      <div class="feature-inner row">
+        <div class="col-lg-12">
+          <div class="section-title text-left">
+         <h2>
+              Why <span style="color: #0056b3; font-weight: 700;">Singularis</span> Leads <br />
+              as the Best Institute in Kochi
+            </h2>
+            <p>
+              We focus on practical learning, industry relevance, and career outcomes to help students build successful IT careers.
+            </p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="other-feature-item">
+            <i class="ti-stats-up"></i>
+            <h4>Industry‑oriented curriculum aligned with current job roles</h4>
+            <div>
+              <p>
+               Our courses are designed to match current industry requirements and IT job roles.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6 mt--160">
+          <div class="other-feature-item">
+            <i class="ti-comments"></i>
+            <h4>Personalized Training with Small Batch Advantage</h4>
+            <div>
+              <p>
+                Limited batch sizes ensure personalized mentoring and better interaction with trainers.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6 mt--260">
+          <div class="other-feature-item">
+            <i class="ti-medall-alt"></i>
+            <h4>Experienced Industry Trainers</h4>
+            <div>
+              <p>
+                Learn from trainers with strong industry exposure and practical knowledge in modern technologies.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="other-feature-item">
+            <i class="ti-briefcase"></i>
+            <h4>Hands‑On Training & Real‑Time Projects</h4>
+            <div>
+              <p>
+              Our hands‑on training approach focuses on real‑time projects and practical assignments, helping students gain industry‑relevant skills and real‑world experience required for IT job roles.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6 mt--160">
+          <div class="other-feature-item">
+            <i class="ti-crown"></i>
+            <h4>Career Support & Placement Assistance</h4>
+            <div>
+              <p>
+               We offer dedicated career support including resume building, interview preparation, and placement assistance to help students transition into the IT industry.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6 mt--260">
+          <div class="other-feature-item">
+            <i class="ti-headphone-alt"></i>
+            <h4>Mentorship‑Driven Learning & Career Guidance</h4>
+            <div>
+              <p>
+               Beyond classroom training, we provide mentorship‑driven guidance to help students choose the right learning path, improve weak areas, and plan their IT careers confidently.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ================ End Feature Area ================= -->
+
+<section class="real-world-projects-section">
+
+    <div class="real-world-projects-container">
+
+        <!-- Section Heading -->
+        <div class="real-world-projects-content">
+            <h2 class="real-world-projects-heading">
+                <span style="color: #0056b3;" >Real-World Projects</span> & Practical Learning
+            </h2>
+
+            <p class="real-world-projects-description">
+                Our training programs include real-world projects and practical assignments
+                that help students apply concepts, build confidence, and gain industry-relevant experience.
+            </p>
+        </div>
+
+        <!-- Timeline Starts -->
+        <div class="real-world-timeline timeline--horizontal">
+
+           <!-- &lt;!&ndash; Navigation Buttons -->
+            <button class="real-world-timeline-nav prev" id="prevBtn">❮</button>
+            <button class="real-world-timeline-nav next" id="nextBtn">❯</button>
+
+            <!-- Center Divider -->
+            <div class="real-world-timeline-divider"></div>
+
+            <div class="real-world-timeline-wrap">
+                <div class="real-world-timeline-track" id="timelineTrack">
+
+                    <!-- Item 1 -->
+                    <div class="real-world-timeline-item">
+                        <div class="real-world-timeline-content img-01">
+                            <h3>Machine Learning</h3>
+                            <p>Develop neural networks and automation tools for analytics.</p>
+                        </div>
+                    </div>
+
+                    <!-- Item 2 -->
+                    <div class="real-world-timeline-item">
+                        <div class="real-world-timeline-content img-02">
+                            <h3>Data Science Projects</h3>
+                            <p>Work on real-time datasets including prediction models and analytics dashboards.</p>
+                        </div>
+                    </div>
+
+                    <!-- Item 3 -->
+                    <div class="real-world-timeline-item">
+                        <div class="real-world-timeline-content img-03">
+                            <h3>AI Projects</h3>
+                            <p>Build intelligent systems like chatbots, recommendation engines, and automation tools.</p>
+                        </div>
+                    </div>
+
+                    <!-- Item 4 -->
+                    <div class="real-world-timeline-item">
+                        <div class="real-world-timeline-content img-04">
+                            <h3>Data Analysis Projects</h3>
+                            <p>Perform data cleaning, visualization, and reporting using real business datasets.</p>
+                        </div>
+                    </div>
+
+                    <!-- Item 5 -->
+                    <div class="real-world-timeline-item">
+                        <div class="real-world-timeline-content img-05">
+                            <h3>Python Projects</h3>
+                            <p>Create web apps, automation scripts, and backend systems using Python frameworks.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+
+
+
+
+  <!-- ================ Start Registration Area ================= -->
+  <section class="registration-area">
+    <div class="container">
+      <div class="row align-items-end">
+        <div class="col-lg-5">
+          <div class="section-title text-left text-white">
+            <h2 class="text-white">
+                Register Now <br>
+                Unlock Your Potential
+            </h2>
+            <p>
+                Sign up to gain access to exclusive resources, hands-on training,
+                and industry-focused learning paths. Your journey to success begins here.
+            </p>
+        </div>
+        </div>
+        <div class="offset-lg-3 col-lg-4 col-md-6">
+          <div class="course-form-section">
+            <h3 class="text-white">Get Free Access Today</h3>
+            <p class="text-white">It is high time for learning</p>
+            <form class="course-form-area contact-page-form course-form text-right" id="myForm" action="mail.html" method="post">
+              <div class="form-group col-md-12">
+                <input type="text" class="form-control" id="name" name="name" placeholder="Name" onfocus="this.placeholder = ''"
+                 onblur="this.placeholder = 'Name'">
+              </div>
+              <div class="form-group col-md-12">
+                <input type="text" class="form-control" id="subject" name="subject" placeholder="Phone Number" onfocus="this.placeholder = ''"
+                 onblur="this.placeholder = 'Phone Number'">
+              </div>
+              <div class="form-group col-md-12">
+                <input type="email" class="form-control" id="email" name="email" placeholder="Email Address" onfocus="this.placeholder = ''"
+                 onblur="this.placeholder = 'Email Address'">
+              </div>
+              <div class="col-lg-12 text-center">
+                <button class="btn text-uppercase">Submit</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================ End Registration Area ================= -->
+
+<!-- ================ Start Placement Area ================= -->
+<section class="blog-post-area section-gap">
+  <div class="container-fluid">
+    <div class="feature-inner row">
+
+      <!-- Section Title -->
+      <div class="col-lg-12">
+        <div class="section-title text-left">
+          <h2>
+            Turning Dreams Into <br />
+            Successful Careers
+          </h2>
+          <p>
+             From classroom learning to corporate success, our students
+            have secured rewarding positions in leading companies.
+            Their dedication and our practical training made it possible.
+          </p>
+        </div>
+      </div>
+
+      <!-- Student 1 -->
+      <div class="col-lg-4 col-md-6">
+        <div class="single-blog-post">
+          <img src="{% static 'img/insti_1.jpg' %}" class="img-fluid" alt="Arjun Nair" />
+
+          <div class="text">
+            <h4 class="text-white" style="color:blue;">Arjun Nair</h4>
+            <p class="text-white">
+              Backend Developer – TechNova Solutions
+            </p>
+            <a href="#" class="primary-btn">
+              View Success Story
+              <i class="fa fa-long-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Student 2 -->
+      <div class="col-lg-4 col-md-6 mt--160">
+        <div class="single-blog-post">
+          <img src="{% static 'img/insti_2.jpg' %}" class="img-fluid" alt="Sneha Raj" />
+          <div class="overlay"></div>
+
+          <div class="text">
+            <h4 class="text-white">Sneha Raj</h4>
+            <p class="text-white">
+              Data Analyst – Insight Analytics
+            </p>
+            <a href="#" class="primary-btn">
+              View Success Story
+              <i class="fa fa-long-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Student 3 -->
+      <div class="col-lg-4 col-md-6 mt--260">
+        <div class="single-blog-post">
+          <img src="{% static 'img/inst_3.jpg' %}" class="img-fluid" alt="Rahul Ravi" />
+          <div class="overlay"></div>
+
+          <div class="text">
+            <h4 class="text-white">Rahul Ravi</h4>
+            <p class="text-white">
+              Frontend Developer – PixelCraft Technologies
+            </p>
+            <a href="#" class="primary-btn">
+              View Success Story
+              <i class="fa fa-long-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+<!-- ================ End Placement Area ================= -->
+  <!-- ================ End Blog Post Area ================= -->
+
+{% include "base/whatsapp.html" %}
+  {% include "base/pop_up_page.html" %}
+  <!-- ================ start footer Area ================= -->
+<footer class="footer-area section-gap">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-2 col-md-6 single-footer-widget">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#">Jobs</a></li>
+                    <li><a href="#">Brand Assets</a></li>
+                    <li><a href="#">Investor Relations</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-2 col-md-6 single-footer-widget">
+                <h4>Top Projects</h4>
+                <ul>
+                    <li><a href="#">Machine Learning</a></li>
+                    <li><a href="#">Full Stack Development</a></li>
+                    <li><a href="#">Data Analysis</a></li>
+                    <li><a href="#">Artificial Intelligence</a></li>
+                    <li><a href="#">Python Backend</a></li>
+                    <li><a href="#">Data Science</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-2 col-md-6 single-footer-widget">
+                <h4>Resources</h4>
+                <ul>
+                    <li><a href="#">Guides</a></li>
+                    <li><a href="#">Research</a></li>
+                    <li><a href="#">Experts</a></li>
+                    <li><a href="#">Agencies</a></li>
+                </ul>
+            </div>
+
+            <div class="col-lg-6 col-md-12 single-footer-widget contact-widget">
+                <h4>Our Location</h4>
+                <div class="row">
+                    <div class="col-md-6">
+                        <p class="text-white">
+                            <strong>Singularis Software Technologies</strong><br>
+                            No.1 Training Institute in Data Science, AI & Full Stack Development
+                        </p>
+                        <ul class="footer-contact-info">
+                            <li><i class="fa fa-map-marker"></i> Kochi, Kerala, India</li>
+                            <li><i class="fa fa-phone"></i> +91 98765 43210</li>
+                            <li><i class="fa fa-envelope"></i> info@singularissoft.com</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="footer-map">
+                            <iframe
+                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3929.123456789!2d76.3!3d9.9!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zOcKwNTQnMDAuMCJOIDc2wrAxOCcwMC4wIkU!5e0!3m2!1sen!2sin!4v123456789"
+                                width="100%" height="150" style="border:0; border-radius:10px;" allowfullscreen="" loading="lazy">
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom row align-items-center mt-50">
+            <p class="footer-text m-0 col-lg-8 col-md-12 text-white">
+              © <script>document.write(new Date().getFullYear());</script>
+              Singularis Software Technologies.
+              No.1 <span class="blue-text">Data Science, AI & Full Stack</span> Training Institute.
+            </p>
+            <div class="col-lg-4 col-md-12 footer-social">
+                <a href="#"><i class="fa fa-whatsapp"></i></a>
+                <a href="#"><i class="fa fa-instagram"></i></a>
+                <a href="#"><i class="fa fa-linkedin"></i></a>
+                <a href="#"><i class="fa fa-youtube-play"></i></a>
+            </div>
+        </div>
+    </div>
+</footer>
+  <!-- ================ End footer Area ================= -->
+
+
+<script src="{% static 'js/vendor/jquery-2.2.4.min.js' %}" defer></script>
+<script src="{% static 'js/vendor/bootstrap.min.js' %}" defer></script>
+<script src="{% static 'js/jquery.magnific-popup.min.js' %}" defer></script>
+<script src="{% static 'js/parallax.min.js' %}" defer></script>
+<script src="{% static 'js/owl.carousel.min.js' %}" defer></script>
+<script src="{% static 'js/jquery.sticky.js' %}" defer></script>
+<script src="{% static 'js/hexagons.min.js' %}" defer></script>
+<script src="{% static 'js/jquery.counterup.min.js' %}" defer></script>
+<script src="{% static 'js/waypoints.min.js' %}" defer></script>
+<script src="{% static 'js/jquery.nice-select.min.js' %}" defer></script>
+<script src="{% static 'js/main.js' %}" defer></script>
+<script src="{% static 'js/real-world-timeline.js' %}" defer></script>
+
+
+</body>
+
+</html>

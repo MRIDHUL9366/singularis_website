@@ -1,0 +1,780 @@
+{% extends "base/base.html" %}
+{% load static %}
+
+{% block title %}
+Home | Singularis Software Technologies
+{% endblock %}
+
+{% block extra_head %}
+<link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Plus+Jakarta+Sans:wght@400;700;800&display=swap"
+    rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+    :root {
+        --primary-blue: #1a73e8;
+        --dark-bg: #0b0d17;
+        --text-gray: #64748b;
+        --transition-smooth: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+        --section-padding: 80px 0;
+        --left-margin: 8%;
+    }
+
+    body {
+        background-color: white;
+        margin: 0;
+        overflow-x: hidden;
+    }
+
+    /* =========================================================
+        HERO SECTION (FIXED BACKDROP)
+    ========================================================= */
+    .hero-fixed-viewport {
+        position: sticky;
+        top: 0;
+        width: 100%;
+        height: 75vh;
+        overflow: hidden;
+        background: var(--dark-bg);
+        z-index: 1;
+    }
+
+    .hero-image {
+        position: absolute;
+        inset: 0;
+        background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+        url("{% static 'img/home_page_main.png' %}");
+        background-size: cover;
+        background-position: center;
+        opacity: 0.85;
+    }
+
+    .hero-content-left {
+        position: relative;
+        z-index: 10;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 100%;
+        padding-left: var(--left-margin);
+        padding-right: var(--left-margin);
+        gap: 40px;
+        color: white;
+    }
+
+    .hero-text-box {
+        max-width: 540px;
+        flex-shrink: 0;
+    }
+
+    /* =========================================================
+        HERO RIGHT PANEL
+    ========================================================= */
+    .hero-right-panel {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        /* Adjust gap between cards */
+        width: 260px;
+        /* Panel width — increase/decrease as needed */
+        flex-shrink: 0;
+    }
+
+    .hero-feature-card {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        /* Space between icon and text */
+        background: rgba(255, 255, 255, 0.08);
+        /* Glass tint */
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(12px);
+        border-radius: 14px;
+        padding: 14px 18px;
+        /* ↕ vertical  ↔ horizontal padding */
+        transition: var(--transition-smooth);
+    }
+
+    .hero-feature-card:hover {
+        background: rgba(255, 255, 255, 0.16);
+        transform: translateX(-4px);
+        border-color: rgba(255, 255, 255, 0.35);
+    }
+
+    .hfc-icon {
+        width: 40px;
+        /* Icon box size */
+        height: 40px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1rem;
+        flex-shrink: 0;
+    }
+
+    /* Full-opacity vivid icon backgrounds */
+    .hfc-blue {
+        background: #1a73e8;
+        color: #ffffff;
+    }
+
+    .hfc-purple {
+        background: #7c3aed;
+        color: #ffffff;
+    }
+
+    .hfc-green {
+        background: #059669;
+        color: #ffffff;
+    }
+
+    .hfc-gold {
+        background: #d97706;
+        color: #ffffff;
+    }
+
+    .hfc-text-title {
+        font-size: 0.88rem;
+        font-weight: 700;
+        color: #ffffff;
+        margin: 0 0 2px 0;
+        line-height: 1.2;
+    }
+
+    .hfc-text-sub {
+        font-size: 0.75rem;
+        color: rgba(255, 255, 255, 0.65);
+        margin: 0;
+        line-height: 1.3;
+    }
+
+    /* =========================================================
+        RIGHT PANEL — STAGGERED ENTRANCE ANIMATION
+    ========================================================= */
+    .hero-feature-card {
+        /* Start hidden & shifted right */
+        opacity: 0;
+        transform: translateX(30px);
+        animation: fadeInRight 0.7s ease-out forwards;
+    }
+
+    /* Staggered delays — one card at a time */
+    .hero-feature-card:nth-child(1) {
+        animation-delay: 0.3s;
+    }
+
+    .hero-feature-card:nth-child(2) {
+        animation-delay: 0.5s;
+    }
+
+    .hero-feature-card:nth-child(3) {
+        animation-delay: 0.7s;
+    }
+
+    .hero-feature-card:nth-child(4) {
+        animation-delay: 0.9s;
+    }
+
+    @keyframes fadeInRight {
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    /* TYPOGRAPHY WITH LOADING ANIMATION */
+    .sub-heading,
+    .main-heading,
+    .hero-description,
+    .hero-btns {
+        opacity: 0;
+        transform: translateX(-30px);
+        animation: fadeInLeft 0.8s ease-out forwards;
+    }
+
+    .sub-heading {
+        animation-delay: 0.2s;
+    }
+
+    .main-heading {
+        animation-delay: 0.4s;
+    }
+
+    .hero-description {
+        animation-delay: 0.6s;
+    }
+
+    .hero-btns {
+        animation-delay: 0.8s;
+    }
+
+    @keyframes fadeInLeft {
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    .sub-heading {
+        display: block;
+        margin-bottom: 12px;
+        font-size: 0.95rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        color: #4dabf7;
+    }
+
+    .main-heading {
+        margin-bottom: 18px;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: clamp(2.5rem, 5vw, 3.8rem);
+        font-weight: 800;
+        line-height: 1.1;
+    }
+
+    .hero-description {
+        margin-bottom: 30px;
+        font-size: 1.15rem;
+        line-height: 1.6;
+        color: rgba(255, 255, 255, 0.95);
+    }
+
+    /* BUTTONS */
+    .btn-custom {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 14px 28px;
+        border-radius: 10px;
+        font-size: 0.95rem;
+        font-weight: 700;
+        text-decoration: none;
+        transition: var(--transition-smooth);
+    }
+
+    /* ATTENTION-GRABBING BUTTONS */
+    .btn-demo {
+        background: var(--primary-blue);
+        color: white;
+        border: 2px solid var(--primary-blue);
+        position: relative;
+        overflow: hidden;
+        /* Subtle breathing animation */
+        animation: pulse-blue 2s infinite;
+    }
+
+    /* The sliding shine effect */
+    .btn-demo::after {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -60%;
+        width: 20%;
+        height: 200%;
+        background: rgba(255, 255, 255, 0.4);
+        transform: rotate(30deg);
+        transition: none;
+        animation: shine 4s infinite;
+    }
+
+    @keyframes shine {
+        0% {
+            left: -60%;
+        }
+
+        15% {
+            left: 120%;
+        }
+
+        100% {
+            left: 120%;
+        }
+    }
+
+    @keyframes pulse-blue {
+        0% {
+            transform: scale(1);
+            box-shadow: 0 0 0 0 rgba(26, 115, 232, 0.7);
+        }
+
+        70% {
+            transform: scale(1.03);
+            box-shadow: 0 0 0 12px rgba(26, 115, 232, 0);
+        }
+
+        100% {
+            transform: scale(1);
+            box-shadow: 0 0 0 0 rgba(26, 115, 232, 0);
+        }
+    }
+
+    .btn-explore {
+        background: rgba(255, 255, 255, 0.1);
+        color: white;
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        backdrop-filter: blur(8px);
+        margin-left: 10px;
+    }
+
+    /* Hover States */
+    .btn-custom:hover {
+        transform: translateY(-5px) scale(1.05) !important;
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        color: white;
+    }
+
+    /* =========================================================
+        FLOATING STATS SECTION (THE OVERLAP)
+    ========================================================= */
+    .stats-outer-section {
+        position: relative;
+        z-index: 110;
+        /* Above Hero and Overlay */
+        margin-top: -35px;
+        /* This creates the overlap on the image */
+        display: flex;
+        justify-content: center;
+    }
+
+    .stats-container-inner {
+        width: 82%;
+        max-width: 1200px;
+        background: #ffffff;
+        padding: 28px 36px;
+        /* increased from 18px 30px for taller container */
+        border-radius: 20px;
+        box-shadow: 0 16px 44px rgba(0, 0, 0, 0.10);
+        border: 1px solid rgba(226, 232, 240, 0.9);
+    }
+
+    .stat-card-modern {
+        display: flex;
+        flex-direction: row;
+        /* ← icon LEFT, text RIGHT */
+        align-items: center;
+        justify-content: center;
+        /* center the whole card within its column */
+        gap: 14px;
+        /* space between icon box and text block */
+        text-align: left;
+    }
+
+    .stat-icon-wrapper {
+        width: 48px;
+        /* icon box size — increase/decrease here */
+        height: 48px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.25rem;
+        /* icon glyph size */
+        flex-shrink: 0;
+    }
+
+    /* Full-opacity vivid icon backgrounds */
+    .blue-bg {
+        background: #1a73e8;
+        color: #ffffff;
+    }
+
+    .purple-bg {
+        background: #7c3aed;
+        color: #ffffff;
+    }
+
+    .green-bg {
+        background: #059669;
+        color: #ffffff;
+    }
+
+    .gold-bg {
+        background: #d97706;
+        color: #ffffff;
+    }
+
+    /* Text block — number stacked above label */
+    .stat-text-group {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+    }
+
+    .stat-number-text {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 1.55rem;
+        font-weight: 800;
+        line-height: 1.1;
+        color: #0b0d17;
+        margin: 0;
+        white-space: nowrap;
+    }
+
+    .stat-label-text {
+        font-size: 0.8rem;
+        font-weight: 400;
+        /* normal weight — not bold */
+        color: var(--text-gray);
+        margin: 0;
+        white-space: nowrap;
+    }
+
+
+    /* =========================================================
+        MAIN CONTENT OVERLAY
+    ========================================================= */
+    .main-content-overlay {
+        position: relative;
+        z-index: 100;
+        background: white;
+        margin-top: -60px;
+        /* Slides under the stats box slightly */
+        padding-top: 100px;
+        /* Creates space so Marquee isn't covered by stats */
+    }
+
+    /* MARQUEE */
+    .marquee-wrapper {
+        overflow: hidden;
+        padding: 30px 0;
+        background: white;
+        border-bottom: 1px solid #f1f5f9;
+    }
+
+    .marquee-track {
+        display: flex;
+        gap: 80px;
+        animation: infiniteMarquee 25s linear infinite;
+        width: max-content;
+    }
+
+    .marquee-item {
+        font-size: 1.3rem;
+        font-weight: 800;
+        color: #cbd5e1;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+    }
+
+    @keyframes infiniteMarquee {
+        0% {
+            transform: translateX(0);
+        }
+
+        100% {
+            transform: translateX(-50%);
+        }
+    }
+
+    /* FEATURES */
+    .features-section {
+        padding: var(--section-padding);
+        padding-left: var(--left-margin);
+        padding-right: var(--left-margin);
+        background: #fcfcfc;
+    }
+
+    .feature-box {
+        height: 100%;
+        padding: 40px;
+        background: white;
+        border: 1px solid #f0f0f0;
+        border-radius: 20px;
+        transition: var(--transition-smooth);
+    }
+
+    .feature-box:hover {
+        transform: translateY(-10px);
+        border-color: var(--primary-blue);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+    }
+
+    .feature-icon {
+        width: 60px;
+        height: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 25px;
+        border-radius: 12px;
+        background: #e8f1fe;
+        color: var(--primary-blue);
+        font-size: 1.5rem;
+    }
+
+    /* MISSION */
+    .mission-section {
+        padding: var(--section-padding);
+        padding-left: var(--left-margin);
+        padding-right: var(--left-margin);
+    }
+
+    .mission-image {
+        width: 100%;
+        height: 450px;
+        object-fit: cover;
+        border-radius: 30px;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 992px) {
+        .hero-right-panel {
+            display: none;
+        }
+
+        .hero-content-left {
+            padding-right: var(--left-margin);
+            justify-content: flex-start;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .hero-fixed-viewport {
+            height: 65vh;
+        }
+
+        .stats-outer-section {
+            margin-top: -30px;
+        }
+
+        .stats-container-inner {
+            width: 96%;
+            padding: 16px 12px;
+        }
+
+        /* Slightly smaller icon & font on mobile (2-col grid) */
+        .stat-icon-wrapper {
+            width: 38px;
+            height: 38px;
+            font-size: 1rem;
+        }
+
+        .stat-number-text {
+            font-size: 1.2rem;
+        }
+
+        .stat-label-text {
+            font-size: 0.7rem;
+        }
+
+        .stat-card-modern {
+            gap: 10px;
+        }
+
+        /* Bottom divider between top-row and bottom-row on mobile */
+        .border-end-divider {
+            border-bottom: 1px solid #edf2f7;
+            padding-bottom: 12px;
+            margin-bottom: 4px;
+        }
+
+        .btn-explore {
+            margin-left: 0;
+            margin-top: 10px;
+        }
+    }
+
+    /* Desktop: vertical separator lines between each stat column */
+    @media (min-width: 769px) {
+        .border-end-divider {
+            border-right: 1.5px solid #d1d9e6;
+            /* visible but soft vertical line */
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<section class="hero-fixed-viewport">
+    <div class="hero-image"></div>
+    <div class="hero-content-left">
+
+        <!-- LEFT: Main Text -->
+        <div class="hero-text-box">
+            <span class="sub-heading">Learn. Build. Get Placed.</span>
+            <h1 class="main-heading">Your Tech Career <br> Starts Here</h1>
+            <p class="hero-description">
+                Industry-focused training in <strong>Data Science, AI, Full Stack, and Cybersecurity</strong>.
+                Real-time projects, expert mentors, and 100% placement support.
+            </p>
+            <div class="hero-btns">
+                <a href="#" class="btn-custom btn-demo"><i class="fas fa-calendar-check"></i> Book Free 7 Days Demo</a>
+                <a href="#" class="btn-custom btn-explore">
+                    <i class="fas fa-layer-group"></i> Explore Programs
+                </a>
+            </div>
+        </div>
+
+        <!-- RIGHT: Feature Cards Panel -->
+        <!-- Width: 260px | Gap between cards: 12px | Padding per card: 14px 18px -->
+        <div class="hero-right-panel">
+
+            <div class="hero-feature-card">
+                <div class="hfc-icon hfc-blue">
+                    <i class="fas fa-code"></i>
+                </div>
+                <div>
+                    <p class="hfc-text-title">Live Projects</p>
+                    <p class="hfc-text-sub">Work on real-world projects</p>
+                </div>
+            </div>
+
+            <div class="hero-feature-card">
+                <div class="hfc-icon hfc-purple">
+                    <i class="fas fa-user-tie"></i>
+                </div>
+                <div>
+                    <p class="hfc-text-title">Expert Mentors</p>
+                    <p class="hfc-text-sub">Learn from industry experts</p>
+                </div>
+            </div>
+
+            <div class="hero-feature-card">
+                <div class="hfc-icon hfc-green">
+                    <i class="fas fa-handshake"></i>
+                </div>
+                <div>
+                    <p class="hfc-text-title">Placement Support</p>
+                    <p class="hfc-text-sub">100% placement assistance</p>
+                </div>
+            </div>
+
+            <div class="hero-feature-card">
+                <div class="hfc-icon hfc-gold">
+                    <i class="fas fa-certificate"></i>
+                </div>
+                <div>
+                    <p class="hfc-text-title">Certification</p>
+                    <p class="hfc-text-sub">Industry-recognized certificate</p>
+                </div>
+            </div>
+
+        </div>
+        <!-- END: Feature Cards Panel -->
+
+    </div>
+</section>
+
+<section class="stats-outer-section">
+    <div class="stats-container-inner">
+        <div class="row align-items-center g-3">
+
+            <div class="col-6 col-md-3 border-end-divider">
+                <div class="stat-card-modern">
+                    <div class="stat-icon-wrapper blue-bg">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="stat-text-group">
+                        <h3 class="stat-number-text">10k+</h3>
+                        <p class="stat-label-text">Students Trained</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-6 col-md-3 border-end-divider">
+                <div class="stat-card-modern">
+                    <div class="stat-icon-wrapper purple-bg">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <div class="stat-text-group">
+                        <h3 class="stat-number-text">500+</h3>
+                        <p class="stat-label-text">Hiring Partners</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-6 col-md-3 border-end-divider">
+                <div class="stat-card-modern">
+                    <div class="stat-icon-wrapper green-bg">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <div class="stat-text-group">
+                        <h3 class="stat-number-text">90%</h3>
+                        <p class="stat-label-text">Placement Success</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-6 col-md-3">
+                <div class="stat-card-modern">
+                    <div class="stat-icon-wrapper gold-bg">
+                        <i class="fas fa-medal"></i>
+                    </div>
+                    <div class="stat-text-group">
+                        <h3 class="stat-number-text">15+</h3>
+                        <p class="stat-label-text">Years Exp.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<div class="main-content-overlay">
+
+    <h1>Top Trusted company</h1>
+
+    <div class="marquee-wrapper">
+        <div class="marquee-track">
+            <div class="marquee-item">Google</div>
+            <div class="marquee-item">Microsoft</div>
+            <div class="marquee-item">Amazon</div>
+            <div class="marquee-item">Meta</div>
+            <div class="marquee-item">Adobe</div>
+            <div class="marquee-item">Singularis</div>
+            <div class="marquee-item">Google</div>
+            <div class="marquee-item">Microsoft</div>
+            <div class="marquee-item">Amazon</div>
+            <div class="marquee-item">Meta</div>
+            <div class="marquee-item">Adobe</div>
+            <div class="marquee-item">Singularis</div>
+        </div>
+    </div>
+
+    <section class="features-section">
+        <div class="container-fluid p-0">
+            <div class="mb-5">
+                <span class="sub-heading" style="color: var(--primary-blue);">Why Singularis</span>
+                <h2 class="fw-800" style="font-family: 'Plus Jakarta Sans'; font-size: 2.5rem;">The Singularis Edge</h2>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <div class="feature-box">
+                        <div class="feature-icon"><i class="fas fa-laptop-code"></i></div>
+                        <h4>Industrial Projects</h4>
+                        <p class="text-muted">Work on live production-level codebases. We don't just teach syntax; we
+                            build software.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="feature-box">
+                        <div class="feature-icon"><i class="fas fa-user-tie"></i></div>
+                        <h4>Expert Mentors</h4>
+                        <p class="text-muted">Learn directly from engineers working at top-tier tech companies like
+                            Microsoft and Amazon.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="feature-box">
+                        <div class="feature-icon"><i class="fas fa-rocket"></i></div>
+                        <h4>Placement Support</h4>
+                        <p class="text-muted">From resume building to mock interviews, we stay with you until you land
+                            your dream job.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+</div>
+
+{% include "base/whatsapp.html" %}
+
+{% endblock %}

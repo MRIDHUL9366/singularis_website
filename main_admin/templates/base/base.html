@@ -1,0 +1,573 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Singularis Software | {% block title %}Data Science & AI Institute{% endblock %}</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <!-- Linear Icons -->
+    <link rel="stylesheet" href="https://cdn.linearicons.com/free/1.0.0/icon-font.min.css">
+    <link rel="shortcut icon" href="{% static 'img/org_logo.jpg' %}" />
+
+    <style>
+        :root {
+            --navy-blue: #001f3f;
+            --dark-bg: #0b0d17;
+            --scrolled-brown: #2c1810;
+            --accent-blue: #4dabf7;
+            --transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8FAFC;
+            color: #1e293b;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* ================= HEADER & NAVBAR ================= */
+        .default-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1030;
+            background: white !important;
+            transition: var(--transition);
+            padding: 12px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .default-header.header-scrolled {
+            background: var(--scrolled-brown) !important;
+            padding: 8px 0;
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .navbar-brand .nav-logo {
+            height: 48px;
+            width: 48px;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .brand-text-container {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.1;
+        }
+
+        .brand-name {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 1.3rem;
+            color: var(--navy-blue);
+            letter-spacing: -0.5px;
+        }
+
+        .brand-subtext {
+            font-size: 0.65rem;
+            font-weight: 600;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .header-scrolled .brand-name,
+        .header-scrolled .brand-subtext { color: #fff; }
+
+        /* Nav Link Styling */
+        .navbar-nav .nav-link {
+            font-size: 13px;
+            text-transform: uppercase;
+            padding: 10px 0 !important;
+            margin: 0 15px !important;
+            font-weight: 600;
+            color: var(--navy-blue) !important;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .header-scrolled .navbar-nav .nav-link {
+            color: #ffffff !important;
+        }
+
+        /* Underline logic for Active Page and Hover */
+        .navbar-nav .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--navy-blue);
+            transition: width 0.3s ease;
+        }
+
+        .navbar-nav .nav-link.active::after {
+            width: 100%;
+        }
+
+        .header-scrolled .navbar-nav .nav-link::after {
+            background-color: #fff;
+        }
+
+        .navbar-nav .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Dropdown toggle fix */
+        .dropdown-toggle::after {
+            display: none !important;
+        }
+        .nav-link i.fa-chevron-down {
+            font-size: 10px;
+            margin-left: 5px;
+            vertical-align: middle;
+            transition: transform 0.3s ease;
+        }
+
+        .nav-item-book {
+            margin-left: 30px;
+        }
+
+        /* ================= ATTACTIVE BOOK NOW BUTTON ================= */
+        .btn-book-now {
+            background-color: var(--navy-blue) !important;
+            color: #ffffff !important;
+            padding: 12px 20px !important; /* Increased padding for a more "clickable" target */
+            font-weight: 500;
+            border-radius: 30px; /* Rounded pill shape is scientifically proven to increase clicks */
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            border: 2px solid var(--navy-blue) !important;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden; /* Necessary for the shimmer effect */
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Bouncy transition */
+            text-decoration: none !important;
+            z-index: 1;
+        }
+
+        /* The Shimmer/Glow Sweep Effect */
+        .btn-book-now::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                120deg,
+                transparent,
+                rgba(255, 255, 255, 0.3),
+                transparent
+            );
+            transition: all 0.6s;
+            z-index: -1;
+        }
+
+        /* Continuous Shimmer Animation */
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .btn-book-now {
+            animation: pulse-navy 2s infinite;
+        }
+
+        /* Hover State */
+        .btn-book-now:hover {
+            background-color: #fff !important;
+            color: var(--navy-blue) !important;
+            transform: scale(1.08) translateY(-3px); /* Button grows slightly */
+            box-shadow: 0 10px 20px rgba(0, 31, 63, 0.3);
+            border-color: var(--navy-blue) !important;
+        }
+
+        .btn-book-now:hover::before {
+            left: 100%;
+            transition: 0.5s;
+        }
+
+        /* Add a moving arrow icon effect on hover */
+        .btn-book-now i {
+            margin-left: 8px;
+            transition: transform 0.3s ease;
+        }
+
+        .btn-book-now:hover i {
+            transform: translateX(5px); /* Arrow moves forward */
+        }
+
+        /* Refined Pulse Animation */
+        @keyframes pulse-navy {
+            0% { box-shadow: 0 0 0 0px rgba(0, 31, 63, 0.5); }
+            70% { box-shadow: 0 0 0 15px rgba(0, 31, 63, 0); }
+            100% { box-shadow: 0 0 0 0px rgba(0, 31, 63, 0); }
+        }
+
+        .header-scrolled .btn-book-now {
+            border-color: #fff !important;
+            background-color: #fff !important;
+            color: var(--navy-blue) !important;
+        }
+
+        /* ================= DROPDOWN HOVER & COLOR (BIG SCREEN) ================= */
+        @media (min-width: 992px) {
+            .nav-item.dropdown:hover > .dropdown-menu {
+                display: block !important;
+                visibility: visible;
+                opacity: 1;
+                transform: translateY(0);
+            }
+            .nav-item.dropdown:hover .nav-link i.fa-chevron-down {
+                transform: rotate(180deg);
+            }
+            .dropdown-menu {
+                display: block;
+                visibility: hidden;
+                opacity: 0;
+                transform: translateY(15px);
+                transition: all 0.3s ease;
+                border-radius: 0;
+                border: none;
+                margin-top: 0;
+                padding: 10px 0;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            }
+            .dropdown-item {
+                font-weight: 500;
+                padding: 10px 25px;
+                color: var(--navy-blue);
+                transition: var(--transition);
+            }
+            .dropdown-item:hover {
+                background-color: var(--navy-blue);
+                color: #fff !important;
+            }
+        }
+
+        /* ================= RESPONSIVE (MOBILE) ================= */
+        @media (max-width: 991px) {
+            .navbar-toggler {
+                border-color: var(--navy-blue);
+            }
+            .header-scrolled .navbar-toggler {
+                border-color: #fff;
+                filter: invert(1);
+            }
+            .navbar-collapse {
+                background: white;
+                padding: 20px;
+                margin-top: 10px;
+                box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+                border-radius: 8px;
+            }
+            .header-scrolled .navbar-collapse {
+                background: var(--dark-bg);
+            }
+            .navbar-nav .nav-link {
+                color: var(--navy-blue) !important;
+                margin: 10px 0 !important;
+                border-bottom: 1px solid #f0f0f0;
+            }
+            .header-scrolled .navbar-nav .nav-link {
+                color: #fff !important;
+                border-bottom: 1px solid rgba(255,255,255,0.1);
+            }
+            .dropdown-menu {
+                border: none;
+                background: transparent;
+                padding-left: 20px;
+            }
+            .dropdown-item {
+                color: var(--navy-blue) !important;
+            }
+            .header-scrolled .dropdown-item {
+                color: #ccc !important;
+            }
+            .nav-item-book { margin-left: 0; margin-top: 20px; }
+            .btn-book-now { width: 100%; text-align: center; }
+            .navbar-nav .nav-link::after { display: none; }
+        }
+
+        /* ================= FOOTER AREA ================= */
+        .footer-area {
+            background: var(--dark-bg);
+            color: #fff;
+            padding: 80px 0 40px;
+        }
+
+        .single-footer-widget h4 {
+            color: #fff;
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .single-footer-widget h4::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -10px;
+            width: 40px;
+            height: 2px;
+            background: var(--accent-blue);
+        }
+
+        .single-footer-widget ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .single-footer-widget ul li a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none !important;
+            font-size: 14px;
+            transition: var(--transition);
+        }
+
+        .single-footer-widget ul li a:hover {
+            color: var(--accent-blue);
+            padding-left: 5px;
+        }
+
+        .footer-contact-info {
+            list-style: none;
+            padding: 0;
+            margin-top: 15px;
+        }
+        .footer-contact-info li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: rgba(255,255,255,0.7);
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .footer-contact-info i { color: var(--accent-blue); width: 20px; }
+
+        .footer-social {
+            text-align: right;
+        }
+
+        .footer-social a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.08);
+            color: #fff !important;
+            margin-left: 10px;
+            border-radius: 8px;
+            text-decoration: none !important;
+            transition: var(--transition);
+            font-size: 18px;
+        }
+
+        .footer-social a:hover {
+            background: var(--accent-blue);
+            transform: translateY(-5px);
+        }
+
+        .blue-text { color: var(--accent-blue); font-weight: 600; }
+        .mt-50 { margin-top: 50px; }
+
+        @media (max-width: 991px) {
+            .footer-area { text-align: center; }
+            .single-footer-widget h4::after { left: 50%; transform: translateX(-50%); }
+            .footer-social { text-align: center; margin-top: 30px; }
+            .footer-contact-info li { justify-content: center; }
+        }
+
+        .main-site-content {
+            margin-top: 80px;
+            flex: 1;
+        }
+    </style>
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+
+   <header class="default-header" id="mainHeader">
+        <nav class="navbar navbar-expand-lg">
+            <div class="container">
+                <a class="navbar-brand" href="{% url 'main_index' %}">
+                    <img src="{% static 'img/org_logo.jpg' %}" class="nav-logo" alt="Logo" />
+                    <div class="brand-text-container">
+                        <span class="brand-name">SINGULARIS</span>
+                        <span class="brand-subtext">Software Technologies</span>
+                    </div>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarMain">
+                    <ul class="navbar-nav ms-auto align-items-center">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="{% url 'main_index' %}">Home</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="careerTrack" data-bs-toggle="dropdown">Career Track <i class="fa-solid fa-chevron-down"></i></a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="#">Data Science</a></li>
+                                <li><a class="dropdown-item" href="#">Full Stack</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item"><a class="nav-link" href="#">TalentBridge</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#">Contact</a></li>
+
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="moreDropdown" data-bs-toggle="dropdown">More <i class="fa-solid fa-chevron-down"></i></a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="/admin-login/">Admin</a></li>
+                                <li><a class="dropdown-item" href="#">Student Portal</a></li>
+                            </ul>
+                        </li>
+
+                        <li class="nav-item nav-item-book">
+                            <a class="btn-book-now" href="#">Book Free Demo</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-site-content">
+        {% block content %}
+        <div class="container py-5 text-center">
+            <h1>Singularis Software</h1>
+            <p>India's No.1 Data Science & AI Training Institute</p>
+        </div>
+        {% endblock %}
+    </main>
+
+
+    <footer class="footer-area">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-2 col-md-6 single-footer-widget">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#">Jobs</a></li>
+                        <li><a href="#">Brand Assets</a></li>
+                        <li><a href="#">Investor Relations</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-6 single-footer-widget">
+                    <h4>Top Projects</h4>
+                    <ul>
+                        <li><a href="#">Machine Learning</a></li>
+                        <li><a href="#">Full Stack Development</a></li>
+                        <li><a href="#">Data Analysis</a></li>
+                        <li><a href="#">Artificial Intelligence</a></li>
+                        <li><a href="#">Python Backend</a></li>
+                        <li><a href="#">Data Science</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-6 single-footer-widget">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="#">Guides</a></li>
+                        <li><a href="#">Research</a></li>
+                        <li><a href="#">Experts</a></li>
+                        <li><a href="#">Agencies</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-6 col-md-12 single-footer-widget contact-widget">
+                    <h4>Our Location</h4>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p class="text-white">
+                                <strong>Singularis Software Technologies</strong><br>
+                                No.1 Training Institute in Data Science, AI & Full Stack Development
+                            </p>
+                            <ul class="footer-contact-info">
+                                <li><i class="fa-solid fa-location-dot"></i> Kochi, Kerala, India</li>
+                                <li><i class="fa-solid fa-phone"></i> +91 98765 43210</li>
+                                <li><i class="fa-solid fa-envelope"></i> info@singularissoft.com</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="footer-map">
+                                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3929.123456789!2d76.3!3d9.9!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zOcKwNTQnMDAuMCJOIDc2wrAxOCcwMC4wIkU!5e0!3m2!1sen!2sin!4v123456789" width="100%" height="150" style="border:0; border-radius:10px;" allowfullscreen="" loading="lazy"></iframe>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom row align-items-center mt-50">
+                <div class="col-lg-8 col-md-12">
+                    <p class="footer-text m-0 text-white">
+                        © <span id="displayYear"></span> Singularis Software Technologies.
+                        No.1 <span class="blue-text">Data Science, AI & Full Stack</span> Training Institute.
+                    </p>
+                </div>
+                <div class="col-lg-4 col-md-12 footer-social">
+                    <a href="#" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                    <a href="#" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="#" title="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+    const header = document.getElementById('mainHeader');
+
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 50) {
+            header.classList.add('header-scrolled');
+        } else {
+            header.classList.remove('header-scrolled');
+        }
+    });
+
+    document.getElementById('displayYear').innerText = new Date().getFullYear();
+
+    // Script to ensure underlining follows current URL
+    document.addEventListener("DOMContentLoaded", function() {
+        const currentLocation = window.location.href;
+        const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
+        navLinks.forEach(link => {
+            if(link.href === currentLocation) {
+                navLinks.forEach(l => l.classList.remove('active'));
+                link.classList.add('active');
+            }
+        });
+    });
+</script>
+    {% block extra_scripts %}{% endblock %}
+</body>
+</html>

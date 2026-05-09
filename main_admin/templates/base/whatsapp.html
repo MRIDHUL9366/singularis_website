@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+
+    <style>
+          /* ===== Scroll Button Corrected ===== */
+        .progress-wrap {
+            position: fixed;
+            right: 25px; /* Consistent alignment */
+            bottom: 30px;
+            height: 50px; /* Standardized height */
+            width: 50px; /* Standardized width */
+            cursor: pointer;
+            border-radius: 50%;
+            z-index: 10000;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(15px);
+            transition: all 0.2s linear;
+            background: #fff;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .progress-wrap.active-progress {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .progress-wrap i {
+            font-size: 18px;
+            color: #7c32ff;
+            z-index: 1;
+        }
+
+        .progress-wrap svg {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .progress-wrap svg path#progressPath {
+            fill: none;
+            stroke: #c738d8;
+            stroke-width: 6;
+            stroke-linecap: round;
+        }
+
+        /* ===== WhatsApp Button Corrected ===== */
+        .whatsapp-fixed {
+            position: fixed;
+            bottom: 95px;
+            right: 25px; /* Aligned with scroll button */
+            background: #25d366;
+            color: #fff !important;
+            width: 50px; /* Match scroll button size */
+            height: 50px; /* Match scroll button size */
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            z-index: 10000;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+            transition: 0.3s;
+            text-decoration: none !important;
+        }
+
+        .whatsapp-fixed:hover {
+            transform: scale(1.1);
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+  <!-- ===== GLOBAL FLOATING BUTTONS ===== -->
+    <a href="https://wa.me/7034797788" class="whatsapp-fixed" target="_blank">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <div class="progress-wrap" id="scrollContainer">
+        <svg class="progress-circle" viewBox="-1 -1 102 102">
+            <path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98"
+                  style="stroke: rgba(124, 50, 255, 0.2); stroke-width: 6; fill: none;">
+            </path>
+            <path id="progressPath"
+                  d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98" />
+        </svg>
+        <i class="lnr lnr-arrow-up"></i>
+    </div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    const progressPath = document.querySelector('#progressPath');
+    const progressWrap = document.querySelector('.progress-wrap');
+
+    if (!progressPath || !progressWrap) return;
+
+    // Get total path length
+    const pathLength = progressPath.getTotalLength();
+
+    // Setup dash animation
+    progressPath.style.strokeDasharray = pathLength;
+    progressPath.style.strokeDashoffset = pathLength;
+
+    // Update scroll progress
+    const updateProgress = () => {
+        const scroll = window.scrollY;
+        const height = document.documentElement.scrollHeight - window.innerHeight;
+
+        const progress = pathLength - (scroll * pathLength / height);
+        progressPath.style.strokeDashoffset = progress;
+
+        // Show / Hide button
+        if (scroll > 150) {
+            progressWrap.classList.add('active-progress');
+        } else {
+            progressWrap.classList.remove('active-progress');
+        }
+    };
+
+    window.addEventListener('scroll', updateProgress);
+
+    // Scroll to top on click
+    progressWrap.addEventListener('click', function (e) {
+        e.preventDefault();
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+    });
+
+});
+</script>
+</body>
+</html>

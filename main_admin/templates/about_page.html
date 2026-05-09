@@ -1,0 +1,349 @@
+{% extends "base/base.html" %}
+{% load static %}
+
+{% block title %}About Us | Singularis Software Technologies{% endblock %}
+
+{% block extra_head %}
+<!-- Google Fonts & Architecture Style -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Plus+Jakarta+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+    :root {
+        --primary-blue: #1a73e8;
+        --dark-bg: #0b0d17;
+        --transition-smooth: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    /* ----- 1. FIXED SLIDESHOW BACKGROUND (Increased Height) ----- */
+    .hero-fixed-viewport {
+        height: 75vh; /* Improved height as requested */
+        width: 100%;
+        position: sticky;
+        top: 0;
+        overflow: hidden;
+        background: var(--dark-bg);
+        z-index: 1;
+    }
+
+    .slideshow-container {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+    }
+
+    .slide {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        transition: opacity 1s ease-in-out;
+        background-size: cover;
+        background-position: center;
+    }
+
+    .slide.active {
+        opacity: 0.5; /* Dimmed for contrast */
+    }
+
+    .hero-fixed-viewport::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle, rgba(11, 13, 23, 0.4) 0%, rgba(11, 13, 23, 0.8) 100%);
+        z-index: 2;
+    }
+
+    .hero-text-overlay {
+        position: relative;
+        z-index: 10;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        text-align: center;
+    }
+
+    .hero-text-overlay h1 {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: clamp(3.5rem, 9vw, 6rem);
+        font-weight: 800;
+        text-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    }
+
+    /* Manual Navigation Buttons */
+    .nav-btn {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 20;
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(8px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        color: white;
+        width: 55px;
+        height: 55px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: var(--transition-smooth);
+    }
+
+    .nav-btn:hover {
+        background: var(--primary-blue);
+        border-color: var(--primary-blue);
+        transform: translateY(-50%) scale(1.1);
+    }
+
+    .btn-prev { left: 30px; }
+    .btn-next { right: 30px; }
+
+    /* ----- 2. SCROLLING OVERLAY CONTENT ----- */
+    .main-content-overlay {
+        position: relative;
+        z-index: 10;
+        background: white;
+        border-radius: 40px 40px 0 0;
+        box-shadow: 0 -20px 50px rgba(0,0,0,0.15);
+        margin-top: -60px;
+    }
+
+    /* ----- 3. INFINITE 360 LOGO BAND ----- */
+    .marquee-wrapper {
+        overflow: hidden;
+        background: #f8f9fa;
+        padding: 40px 0;
+        border-bottom: 1px solid #eee;
+    }
+
+    .marquee-track {
+        display: flex;
+        width: calc(250px * 12);
+        animation: infiniteMarquee 25s linear infinite;
+    }
+
+    .marquee-item {
+        width: 250px;
+        flex-shrink: 0;
+        font-weight: 800;
+        font-size: 1.3rem;
+        color: #cbd5e1;
+        text-align: center;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+    }
+
+    @keyframes infiniteMarquee {
+        0% { transform: translateX(0); }
+        100% { transform: translateX(calc(-250px * 6)); }
+    }
+
+    /* ----- 4. CARDS & QUOTES ----- */
+    .concept-card {
+        padding: 50px 30px;
+        border-radius: 24px;
+        background: #fff;
+        border: 1px solid #f1f5f9;
+        transition: var(--transition-smooth);
+        text-align: center;
+        height: 100%;
+    }
+    .concept-card:hover { transform: translateY(-10px); box-shadow: 0 25px 50px rgba(0,0,0,0.06); }
+
+    .quote-card {
+        background: #f1f5f9;
+        padding: 60px 40px;
+        border-radius: 30px;
+        position: relative;
+        height: 100%;
+        transition: var(--transition-smooth);
+    }
+    .quote-icon { font-size: 3rem; color: var(--primary-blue); opacity: 0.1; position: absolute; top: 25px; left: 25px; }
+
+    /* ----- 5. FAQ ----- */
+    .accordion-button:not(.collapsed) { background-color: #f0f7ff; color: var(--primary-blue); box-shadow: none; }
+    .accordion-item { border: 1px solid #f1f5f9; margin-bottom: 10px; border-radius: 12px !important; overflow: hidden; }
+
+    .reveal-anim { opacity: 0; transform: translateY(40px); transition: var(--transition-smooth); }
+    .reveal-anim.visible { opacity: 1; transform: translateY(0); }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- 1. FIXED SLIDESHOW HERO -->
+<section class="hero-fixed-viewport">
+    <!-- Manual Navigation Buttons -->
+    <div class="nav-btn btn-prev" onclick="manualChange(-1)"><i class="fas fa-chevron-left"></i></div>
+    <div class="nav-btn btn-next" onclick="manualChange(1)"><i class="fas fa-chevron-right"></i></div>
+
+    <div class="slideshow-container">
+        <div class="slide active" style="background-image: url('https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=80&w=1600');"></div>
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1531482615713-2afd69097998?q=80&w=1600');"></div>
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1600');"></div>
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=1600');"></div>
+    </div>
+
+    <div class="hero-text-overlay">
+        <h1>About Us</h1>
+        <div class="breadcrumb mt-2">
+            <a href="/" class="text-white text-decoration-none fw-bold">Home</a>
+            <span class="mx-2 text-white-50">/</span>
+            <span class="text-white-50">About</span>
+        </div>
+    </div>
+</section>
+
+<!-- 2. SCROLLABLE OVERLAY CONTENT -->
+<div class="main-content-overlay">
+
+    <!-- INFINITE LOGO BAND -->
+    <div class="marquee-wrapper">
+        <div class="marquee-track">
+            <div class="marquee-item">Google</div>
+            <div class="marquee-item">Microsoft</div>
+            <div class="marquee-item">Amazon</div>
+            <div class="marquee-item">Meta</div>
+            <div class="marquee-item">Adobe</div>
+            <div class="marquee-item">Singularis</div>
+            <!-- Duplicates -->
+            <div class="marquee-item">Google</div>
+            <div class="marquee-item">Microsoft</div>
+            <div class="marquee-item">Amazon</div>
+            <div class="marquee-item">Meta</div>
+            <div class="marquee-item">Adobe</div>
+            <div class="marquee-item">Singularis</div>
+        </div>
+    </div>
+
+    <!-- JOURNEY INTRODUCTION -->
+    <section class="container py-5 text-center reveal-anim">
+        <h2 style="font-family: 'Plus Jakarta Sans'; font-weight: 800; font-size: 3.5rem; color: #1A2A5E;">
+            Start your journey <span style="color: var(--primary-blue);">With us</span>
+        </h2>
+        <p class="lead text-muted mx-auto" style="max-width: 800px;">
+            Singularis Software Technologies bridges the gap between academic theory and industry execution through rigorous project mastery and architectural excellence.
+        </p>
+    </section>
+
+    <!-- STATS, VISION, MISSION -->
+    <section class="container py-5">
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="concept-card">
+                    <h2 class="text-primary fw-800" style="font-size: 4rem;">25+</h2>
+                    <p class="text-uppercase small fw-bold text-muted">Years of Experience</p>
+                    <p class="small">Our leadership team brings decades of high-level software architecture and project development expertise.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="concept-card">
+                    <i class="fas fa-eye fa-2x text-primary mb-3"></i>
+                    <h4 class="fw-bold">Our Vision</h4>
+                    <p class="small text-muted">To be the global benchmark for practical software engineering and career-defining transformation.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="concept-card">
+                    <i class="fas fa-bullseye fa-2x text-primary mb-3"></i>
+                    <h4 class="fw-bold">Our Mission</h4>
+                    <p class="small text-muted">Empowering engineers to lead through industrial-standard real-time projects and technical mastery.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LEADERSHIP QUOTES -->
+    <section class="container py-5">
+        <div class="row g-4">
+            <div class="col-lg-6">
+                <div class="quote-card">
+                    <i class="fas fa-quote-left quote-icon"></i>
+                    <p class="lead fst-italic">"We don't just teach code; we build the architects of tomorrow. Our goal is 100% industry readiness."</p>
+                    <h6 class="mt-4 fw-bold">— CEO</h6>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="quote-card" style="background: #eef2ff;">
+                    <i class="fas fa-quote-left quote-icon"></i>
+                    <p class="lead fst-italic">"Innovation is our DNA. From YOLOv8 to Django, we ensure our students lead the technology curve."</p>
+                    <h6 class="mt-4 fw-bold">— Tech Lead, CTO</h6>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="container py-5 mb-5">
+        <h2 class="text-center fw-800 mb-5" style="font-family: 'Plus Jakarta Sans';">Mostly Asked Questions</h2>
+        <div class="accordion accordion-flush mx-auto" id="faqAbout" style="max-width: 900px;">
+            <div class="accordion-item shadow-sm">
+                <h2 class="accordion-header">
+                    <button class="accordion-button fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#q1">
+                        Is the training project-focused?
+                    </button>
+                </h2>
+                <div id="q1" class="accordion-collapse collapse show" data-bs-parent="#faqAbout">
+                    <div class="accordion-body text-muted">
+                        Yes. We focus on real-world projects like InsurAI and HealthEdge to ensure you are industry-ready.
+                    </div>
+                </div>
+            </div>
+            <div class="accordion-item shadow-sm">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#q2">
+                        What is the mentorship structure?
+                    </button>
+                </h2>
+                <div id="q2" class="accordion-collapse collapse" data-bs-parent="#faqAbout">
+                    <div class="accordion-body text-muted">
+                        You receive direct guidance from expert developers with extensive backgrounds in full-stack development and data engineering.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+{% include "base/whatsapp.html" %}
+
+
+<script>
+    // ----- SLIDESHOW LOGIC -----
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+    let slideInterval = setInterval(autoSlide, 2000);
+
+    function autoSlide() {
+        changeSlide((currentSlide + 1) % slides.length);
+    }
+
+    function changeSlide(index) {
+        slides[currentSlide].classList.remove('active');
+        currentSlide = index;
+        slides[currentSlide].classList.add('active');
+    }
+
+    function manualChange(direction) {
+        clearInterval(slideInterval); // Stop auto-play on manual click
+        let next = currentSlide + direction;
+        if (next >= slides.length) next = 0;
+        if (next < 0) next = slides.length - 1;
+        changeSlide(next);
+        slideInterval = setInterval(autoSlide, 2000); // Restart auto-play
+    }
+
+    // ----- SCROLL REVEAL -----
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) entry.target.classList.add('visible');
+        });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal-anim').forEach(el => observer.observe(el));
+</script>
+
+{% endblock %}

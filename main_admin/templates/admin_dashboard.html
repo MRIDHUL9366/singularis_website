@@ -1,0 +1,416 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Singularis | Enterprise Admin OS</title>
+
+    <!-- Bootstrap 5 & Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <style>
+        :root {
+            --sidebar-width: 260px;
+            --sidebar-collapsed-width: 75px;
+            --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+
+            /* Light Theme Variables */
+            --bg-body: #f4f7fa;
+            --bg-sidebar: #1e293b;
+            --bg-card: #ffffff;
+            --text-main: #334155;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --accent: #2563eb;
+            --nav-bg: #ffffff;
+            --table-head-bg: #f8fafc;
+        }
+
+        [data-theme="dark"] {
+            --bg-body: #0f172a;
+            --bg-sidebar: #020617;
+            --bg-card: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #cbd5e1; /* Lightened for visibility */
+            --border-color: #334155;
+            --accent: #38bdf8;
+            --nav-bg: #1e293b;
+            --table-head-bg: #111827;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            transition: background-color var(--transition);
+            overflow-x: hidden;
+            margin: 0;
+        }
+
+        /* Dark Mode Text Visibility Overrides */
+        [data-theme="dark"] .text-muted { color: var(--text-muted) !important; }
+        [data-theme="dark"] .card-header { color: #fff !important; }
+        [data-theme="dark"] .table { color: var(--text-main); }
+        [data-theme="dark"] .bg-light { background-color: var(--table-head-bg) !important; }
+        [data-theme="dark"] .btn-light { background-color: #334155; border-color: #475569; color: #fff; }
+
+        /* --- Sidebar Architecture --- */
+        #sidebar {
+            width: var(--sidebar-width);
+            height: 100vh;
+            position: fixed;
+            left: 0;
+            top: 0;
+            background: var(--bg-sidebar);
+            transition: var(--transition);
+            z-index: 1050;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        body.collapsed #sidebar { width: var(--sidebar-collapsed-width); }
+        body.collapsed #main-content { margin-left: var(--sidebar-collapsed-width); }
+
+        .nav-link {
+            color: #94a3b8;
+            display: flex;
+            align-items: center;
+            padding: 0.8rem 1.5rem;
+            white-space: nowrap;
+            border-left: 4px solid transparent;
+            transition: 0.2s;
+            text-decoration: none;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: #fff;
+            background: rgba(255,255,255,0.05);
+            border-left-color: var(--accent);
+        }
+
+        .nav-text { transition: opacity 0.2s; margin-left: 1rem; }
+        body.collapsed .nav-text { opacity: 0; pointer-events: none; }
+
+        /* --- Main Content Architecture --- */
+        #main-content {
+            margin-left: var(--sidebar-width);
+            transition: var(--transition);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .navbar {
+            background: var(--nav-bg);
+            border-bottom: 1px solid var(--border-color);
+            padding: 0.75rem 2rem;
+            height: 70px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            color: var(--text-main);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        /* --- UI Enhancements --- */
+        .search-container {
+            position: relative;
+            max-width: 350px;
+            width: 100%;
+        }
+
+        .search-container input {
+            background: var(--bg-body);
+            border: 1px solid var(--border-color);
+            padding-left: 2.5rem;
+            color: var(--text-main);
+            border-radius: 8px;
+        }
+
+        /* New Sidebar Theme Toggle Style */
+        .sidebar-theme-toggle {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #94a3b8;
+            padding: 0.6rem;
+            border-radius: 8px;
+            margin: 0 1rem 1rem 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: 0.2s;
+            cursor: pointer;
+            white-space: nowrap;
+            overflow: hidden;
+        }
+
+        .sidebar-theme-toggle:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+        }
+
+        body.collapsed .sidebar-theme-toggle span { display: none; }
+        body.collapsed .sidebar-theme-toggle { margin: 0 0.5rem 1rem 0.5rem; }
+
+        .status-badge {
+            font-size: 0.75rem;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        .speed-dial {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 999;
+        }
+
+        @media (max-width: 991px) {
+            #sidebar { left: calc(-1 * var(--sidebar-width)); }
+            #main-content { margin-left: 0 !important; }
+            body.sidebar-open #sidebar { left: 0; }
+        }
+    </style>
+</head>
+<body id="app-body">
+
+    <!-- Sidebar -->
+    <aside id="sidebar">
+        <div class="d-flex align-items-center p-4 mb-2">
+            <div class="bg-primary rounded-3 text-white px-2 py-1 fw-bold shadow-sm">S</div>
+            <span class="nav-text fs-5 fw-bold text-white mb-0">Singularis</span>
+        </div>
+
+        <nav class="flex-grow-1">
+            <a href="#" class="nav-link active"><i class="bi bi-speedometer2"></i> <span class="nav-text">Dashboard</span></a>
+            <a href="#" class="nav-link"><i class="bi bi-people"></i> <span class="nav-text">Students</span></a>
+            <a href="#" class="nav-link"><i class="bi bi-person-badge"></i> <span class="nav-text">Employees</span></a>
+            <a href="{% url 'view_courses' %}" class="nav-link"><i class="bi bi-journal-text"></i> <span class="nav-text">Courses</span></a>
+            <a href="#" class="nav-link"><i class="bi bi-envelope-check"></i> <span class="nav-text">Leads</span></a>
+            <a href="#" class="nav-link"><i class="bi bi-shield-lock"></i> <span class="nav-text">Approvals</span></a>
+            <hr class="text-white opacity-25 mx-3">
+            <a href="#" class="nav-link"><i class="bi bi-gear"></i> <span class="nav-text">Settings</span></a>
+        </nav>
+
+        <!-- Sidebar Theme Switcher -->
+        <div class="sidebar-theme-toggle" id="themeToggle">
+            <i class="bi bi-moon-stars" id="themeIcon"></i>
+            <span id="themeText">Dark Mode</span>
+        </div>
+
+        <div class="p-3 border-top border-secondary border-opacity-25">
+            <div class="d-flex align-items-center">
+                <img src="{% static 'img/org_logo.jpg' %}" class="rounded-circle" width="32">
+
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Section -->
+    <div id="main-content">
+        <!-- Top Navbar -->
+        <nav class="navbar d-flex align-items-center sticky-top">
+            <div class="d-flex align-items-center flex-grow-1 gap-3">
+                <button class="btn btn-link text-muted p-0 fs-4" id="sidebarCollapse">
+                    <i class="bi bi-text-indent-left"></i>
+                </button>
+
+                <div class="search-container d-none d-lg-block">
+                    <i class="bi bi-search position-absolute top-50 start-0 translate-middle-y ms-3 text-muted small"></i>
+                    <input type="text" class="form-control" placeholder="Search records... (Ctrl + K)">
+                </div>
+            </div>
+
+            <div class="d-flex align-items-center gap-3">
+                <!-- Notifications -->
+                <div class="position-relative me-2 cursor-pointer">
+                    <i class="bi bi-bell fs-5 text-muted"></i>
+                    <span class="position-absolute top-0 start-100 translate-middle p-1 bg-danger border border-light rounded-circle"></span>
+                </div>
+
+                <div class="vr mx-2 d-none d-sm-block text-muted opacity-25"></div>
+
+                <!-- Admin Profile -->
+                <div class="dropdown">
+                    <div class="d-flex align-items-center gap-3 cursor-pointer" data-bs-toggle="dropdown">
+                        <div class="text-end d-none d-sm-block">
+                            <div class="fw-bold small lh-1">Administrator</div>
+                            <div class="text-muted small" style="font-size: 0.7rem;">System Root</div>
+                        </div>
+                        <img src="https://ui-avatars.com/api/?name=Admin&background=2563eb&color=fff" class="rounded-circle border border-2 border-white shadow-sm" width="38">
+                    </div>
+                    <ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-3">
+                        <li><a class="dropdown-item py-2" href="#"><i class="bi bi-person me-2"></i> Profile Info</a></li>
+                        <li><a class="dropdown-item py-2" href="#"><i class="bi bi-shield-check me-2"></i> Security</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item py-2 text-danger" href="{% url 'admin_logout' %}"><i class="bi bi-box-arrow-right me-2"></i> Logout Session</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Fluid Container -->
+        <div class="container-fluid p-4">
+            <div class="d-flex justify-content-between align-items-end mb-4">
+                <div>
+                    <h4 class="fw-bold mb-1">Operational Overview</h4>
+                    <p class="text-muted small mb-0">System status as of May 06, 2026</p>
+                </div>
+                <button class="btn btn-primary d-flex align-items-center gap-2 px-3 shadow-sm">
+                    <i class="bi bi-plus-circle"></i> New Record
+                </button>
+            </div>
+
+            <div class="row g-4 mb-4">
+                <div class="col-xl-4 col-md-6">
+                    <div class="card p-3 h-100">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="bg-primary-subtle text-primary p-3 rounded-3"><i class="bi bi-people fs-4"></i></div>
+                            <div>
+                                <div class="text-muted small">Total Students</div>
+                                <div class="h3 fw-bold mb-0">1,248</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-4 col-md-6">
+                    <div class="card p-3 h-100">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="bg-success-subtle text-success p-3 rounded-3"><i class="bi bi-briefcase fs-4"></i></div>
+                            <div>
+                                <div class="text-muted small">Active Employees</div>
+                                <div class="h3 fw-bold mb-0">52</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-4 col-md-12">
+                    <div class="card p-3 h-100 border-start border-4 border-danger">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="bg-danger-subtle text-danger p-3 rounded-3"><i class="bi bi-envelope-exclamation fs-4"></i></div>
+                            <div class="flex-grow-1">
+                                <div class="text-muted small">Open Enquiries</div>
+                                <div class="h3 fw-bold mb-0">18</div>
+                            </div>
+                            <span class="badge bg-danger">Action Required</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-transparent border-bottom p-4 d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0 fw-bold">Recent Student Enquiries</h5>
+                    <div class="d-flex gap-2">
+                        <button class="btn btn-light btn-sm border"><i class="bi bi-download me-1"></i> Export</button>
+                        <button class="btn btn-light btn-sm border"><i class="bi bi-filter me-1"></i> Filters</button>
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="bg-light text-muted small">
+                            <tr>
+                                <th class="ps-4 py-3">STUDENT DETAILS</th>
+                                <th class="py-3">INTENDED COURSE</th>
+                                <th class="py-3">PIPELINE STATUS</th>
+                                <th class="py-3">SUBMISSION TIME</th>
+                                <th class="text-end pe-4 py-3">MANAGEMENT</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="ps-4 py-3">
+                                    <div class="fw-bold">Arjun Kumar</div>
+                                    <div class="text-muted small">arjun.k@gmail.com</div>
+                                </td>
+                                <td>Python Full Stack</td>
+                                <td><span class="status-badge bg-info-subtle text-info">Incoming</span></td>
+                                <td class="text-muted">2 mins ago</td>
+                                <td class="text-end pe-4">
+                                    <button class="btn btn-sm btn-primary px-3">Process</button>
+                                    <button class="btn btn-sm btn-light border"><i class="bi bi-three-dots-vertical"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="ps-4 py-3">
+                                    <div class="fw-bold">Sonalika Singh</div>
+                                    <div class="text-muted small">sona.s@outlook.com</div>
+                                </td>
+                                <td>Data Engineering</td>
+                                <td><span class="status-badge bg-warning-subtle text-warning">Awaiting Follow-up</span></td>
+                                <td class="text-muted">1 hour ago</td>
+                                <td class="text-end pe-4">
+                                    <button class="btn btn-sm btn-primary px-3">Process</button>
+                                    <button class="btn btn-sm btn-light border"><i class="bi bi-three-dots-vertical"></i></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="speed-dial">
+        <button class="btn btn-primary rounded-circle shadow-lg d-flex align-items-center justify-content-center" style="width: 60px; height: 60px;">
+            <i class="bi bi-plus-lg fs-3"></i>
+        </button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        const sidebarBtn = document.getElementById('sidebarCollapse');
+        const body = document.getElementById('app-body');
+
+        sidebarBtn.addEventListener('click', () => {
+            body.classList.toggle('collapsed');
+            body.classList.toggle('sidebar-open');
+            const icon = sidebarBtn.querySelector('i');
+            icon.classList.toggle('bi-text-indent-left');
+            icon.classList.toggle('bi-text-indent-right');
+        });
+
+        const themeBtn = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+        const themeText = document.getElementById('themeText');
+        const html = document.documentElement;
+
+        function updateThemeUI(theme) {
+            if (theme === 'dark') {
+                html.setAttribute('data-theme', 'dark');
+                themeIcon.classList.replace('bi-moon-stars', 'bi-sun');
+                themeText.textContent = "Light Mode";
+            } else {
+                html.setAttribute('data-theme', 'light');
+                themeIcon.classList.replace('bi-sun', 'bi-moon-stars');
+                themeText.textContent = "Dark Mode";
+            }
+        }
+
+        themeBtn.addEventListener('click', () => {
+            const newTheme = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            localStorage.setItem('singularis-theme', newTheme);
+            updateThemeUI(newTheme);
+        });
+
+        const savedTheme = localStorage.getItem('singularis-theme') || 'light';
+        updateThemeUI(savedTheme);
+
+        document.addEventListener('keydown', (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+                e.preventDefault();
+                document.querySelector('.search-container input').focus();
+            }
+        });
+    </script>
+</body>
+</html>
