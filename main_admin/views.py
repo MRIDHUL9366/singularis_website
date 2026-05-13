@@ -20,13 +20,9 @@ def admin_login(request):
     if request.method == 'POST':
         username = request.POST.get('username')
         password = request.POST.get('password')
-        print(username, password)
-
         user = authenticate(request, username=username, password=password)
-        print(user)
 
         if user is not None:
-            print("Its done")
             login(request, user)
             return redirect('admin_dashboard')  # change to your dashboard url name
         else:

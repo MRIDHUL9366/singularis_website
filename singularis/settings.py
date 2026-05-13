@@ -119,10 +119,9 @@ USE_TZ = True
 STATIC_URL = '/static/'
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 
-# Your custom static folder
-STATICFILES_DIRS = [
-    BASE_DIR / 'static',
-]
+# App-level static dirs (main_admin/static/) are auto-discovered via APP_DIRS.
+# Only add paths here if you have a project-level static folder.
+STATICFILES_DIRS = []
 
 
 # -------------------
